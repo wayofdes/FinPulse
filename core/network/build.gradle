@@ -1,0 +1,13 @@
+plugins {
+    alias(libs.plugins.library)
+    alias(libs.plugins.android)
+}
+apply from: rootProject.file('gradle/android-conventions.gradle')
+
+dependencies {
+    api project(':core:model')
+    api libs.coroutines
+    implementation libs.retrofit
+    implementation libs.converter
+    implementation libs.http
+}

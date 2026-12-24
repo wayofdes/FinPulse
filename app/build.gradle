@@ -1,0 +1,49 @@
+plugins {
+    alias(libs.plugins.application)
+    alias(libs.plugins.android)
+    alias(libs.plugins.compose)
+    alias(libs.plugins.hilt)
+    alias(libs.plugins.serialization)
+    alias(libs.plugins.ksp)
+}
+apply from: rootProject.file('gradle/android-conventions.gradle')
+android { defaultConfig { applicationId 'ru.finpulse'; targetSdk 35; versionCode 1; versionName '1.0' } }
+
+dependencies {
+    implementation project(':core:model')
+    implementation project(':core:database')
+    implementation project(':core:network')
+    implementation project(':core:ui')
+    implementation project(':feature:dashboard')
+    implementation project(':feature:transactions')
+    implementation project(':feature:analytics')
+    implementation project(':feature:budgets')
+    implementation project(':feature:settings')
+    implementation libs.navigation
+    implementation libs.activity
+    implementation libs.lifecycle
+    implementation libs.work
+    implementation libs.store
+    implementation libs.dagger
+    ksp libs.processor
+}
+android.defaultConfig.testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+dependencies {
+    androidTestImplementation libs.uitest
+    androidTestImplementation libs.runner
+}
+android {
+    testOptions {
+        unitTests.includeAndroidResources = true
+        unitTests.all {
+            maxHeapSize = '1024m'
+            systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
+        }
+    }
+    sourceSets.test.java.srcDir 'src/androidTest/java'
+}
+dependencies {
+    testImplementation libs.uitest
+    testImplementation libs.robolectric
+    testImplementation libs.junit
+}

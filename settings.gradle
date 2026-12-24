@@ -1,0 +1,4 @@
+pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+rootProject.name='FinPulse'
+include ':app', ':core:model', ':core:database', ':core:network', ':core:ui', ':feature:dashboard', ':feature:transactions', ':feature:analytics', ':feature:budgets', ':feature:settings'

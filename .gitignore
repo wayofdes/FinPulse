@@ -1,0 +1,9 @@
+.gradle/
+.kotlin/
+build/
+.idea/
+local.properties
+*.iml
+*.sqlite*
+__pycache__/
+.env

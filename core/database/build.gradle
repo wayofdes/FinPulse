@@ -1,0 +1,14 @@
+plugins {
+    alias(libs.plugins.library)
+    alias(libs.plugins.android)
+    alias(libs.plugins.ksp)
+}
+apply from: rootProject.file('gradle/android-conventions.gradle')
+
+dependencies {
+    api project(':core:model')
+    api libs.coroutines
+    api libs.room
+    api libs.roompaging
+    ksp libs.compiler
+}

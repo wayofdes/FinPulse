@@ -1,0 +1,13 @@
+plugins {
+    alias(libs.plugins.library)
+    alias(libs.plugins.android)
+    alias(libs.plugins.compose)
+}
+apply from: rootProject.file('gradle/android-conventions.gradle')
+
+dependencies {
+    api project(':core:model')
+    api libs.coroutines
+    api libs.material
+    api libs.icons
+}

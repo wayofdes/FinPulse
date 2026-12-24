@@ -1,0 +1,13 @@
+android {
+    namespace "ru.finpulse.${project.name}"
+    compileSdk 35
+    defaultConfig { minSdk 26 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    if (plugins.hasPlugin('org.jetbrains.kotlin.plugin.compose')) {
+        buildFeatures { compose true }
+    }
+}
+kotlin { jvmToolchain(17) }
